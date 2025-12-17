@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"> 
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+ 
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="logo">Next Zen <a href="#"></a></div>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#products">Shop</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="cart-icon">🛒<span class="cart-count" id="cartCount">0</span></div>
+    </nav>
+  </header>
+
+  <section class="hero" id="hero"  >
+    <div>
+      <h1>Buy Your Next Smartphone</h1>
+      <p>Latest smartphones with smooth performance, amazing cameras and best prices.</p>
+      <a href="#products" class="btn">Shop Now</a>
+    </div>
+    <img src="1.jpeg" alt="Phone">
+  </section>
+
+  <section class="section" id="products">
+    <h2>Featured Mobiles</h2>
+    <div class="products">
+      <div class="card">
+        <img src="2.png" alt="Phone">
+        <h3>Pixel 10 XL</h3>
+        <p class="price">120,999</p>
+        <div class="actions">
+          <button class="add-cart" onclick="addToCart()">Add to Cart</button>
+          
+        </div>
+      </div>
+      <div class="card">
+        <img src="3.png" alt="Phone">
+        <h3>iPhone 17 Pro Max</h3>
+        <p class="price">184,999</p>
+        <div class="actions">
+          <button class="add-cart" onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="4.png" alt="Phone">
+        <h3>Vivo X300 Pro</h3>
+        <p class="price">100,999</p>
+        <div class="actions">
+          <button class="add-cart" onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+    
+   
+      <div class="card">
+        <img src="1.webp" alt="Phone">
+        <h3>One Plus 15</h3>
+        <p class="price">85,000</p>
+        <div class="actions">
+          <button class="add-cart" onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="2.webp" alt="Phone">
+        <h3>Xiaomi 15 Ultra</h3>
+        <p class="price">130,999</p>
+        <div class="actions">
+          <button class="add-cart" onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="3.webp" alt="Phone">
+        <h3>Galaxy S25 Ultra 5G</h3>
+        <p class="price">109,999</p>
+        <div class="actions">
+          <button class="add-cart" onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="4.webp" alt="Phone">
+        <h3>Oppo Find X9 Pro</h3>
+        <p class="price">111,999</p>
+        <div class="actions">
+          <button class="add-cart" onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+      <div class="card">
+        <img src="5.webp" alt="Phone">
+        <h3>Nothing Phone (3) 5G</h3>
+        <p class="price">59,999</p>
+        <div class="actions">
+          <button class="add-cart" onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    
+  </section>
+
+  <section class="section" id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact">
+      <input type="text" placeholder="Your Name">
+      <input type="email" placeholder="Your Email">
+      <textarea rows="4" placeholder="Your Message"></textarea>
+      <button class="btn">Send Message</button>
+    </div>
+  </section>
+  <section class="section" id="profiles">
+    <h2>Profile Cards</h2>
+    <div class="profile-grid">
+     <div class="profile-card">
+        <img src="13.jpg" alt="Profile">
+        <h3>Rijon Swarnaker</h3>
+       <span>UI & UX</span>
+       <div class="profile-socials">
+         <a href="https://www.facebook.com/Rijon61"><i class="fa-brands fa-facebook"></i></a>
+         <a href="https://www.instagram.com/rijon_swarnaker/"><i class="fa-brands fa-square-instagram"></i></a>
+       </div>
+     </div>
+    </div>
+  </section>
+</div>
+
+  <footer>
+<div class="footer-content">
+<div class="socials">
+<a href="#"><i class="fa-brands fa-facebook"></i></a>
+<a href="#"><i class="fa-brands fa-square-instagram"></i></a>
+</div>
+<p class="footer ">© Copyright By NextZen 2025</p>
+</div>
+</footer>
+  <script>
+    let cart = 0;
+    function addToCart() {
+      cart++;
+      document.getElementById('cartCount').innerText = cart;
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
